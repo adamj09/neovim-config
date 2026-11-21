@@ -1,3 +1,13 @@
+vim.lsp.enable({ "ty" })
+
+vim.lsp.enable({ "clangd" })
+
+vim.lsp.enable({ "rust-analyzer" })
+
+vim.lsp.enable({ "jdtls" })
+
+vim.lsp.enable({ "lua_ls" })
+
 -- Remove default keymap
 vim.keymap.del("n", "grn")
 vim.keymap.del("n", "gra")
@@ -22,11 +32,3 @@ vim.api.nvim_create_autocmd("LspAttach", {
         )
     end
 })
-
-vim.lsp.enable({ "ty" })
-
-vim.lsp.enable({ "clangd" })
-
-vim.lsp.enable({ "rust-analyzer" })
-
-vim.lsp.enable({ "jdtls" })
