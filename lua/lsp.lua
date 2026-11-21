@@ -7,7 +7,7 @@ vim.keymap.del("n", "gO")
 
 -- Create new keymap
 vim.api.nvim_create_autocmd("LspAttach", {
-    callback = function(args)
+    callback = function (args)
         local keymap = vim.keymap
         local lsp = vim.lsp
         local bufopts = { noremap = true, silent = true }
@@ -16,10 +16,17 @@ vim.api.nvim_create_autocmd("LspAttach", {
         keymap.set("n", "gd", lsp.buf.definition, bufopts)
         keymap.set("n", "<space>rn", lsp.buf.rename, bufopts)
         keymap.set("n", "K", lsp.buf.hover, bufopts)
-        keymap.set("n", "<space>f", function()
+        keymap.set("n", "<space>f", function ()
             vim.lsp.buf.format({ async = true })
-        end, bufopts)
+        end, bufopts
+        )
     end
 })
 
 vim.lsp.enable({ "ty" })
+
+vim.lsp.enable({ "clangd" })
+
+vim.lsp.enable({ "rust-analyzer" })
+
+vim.lsp.enable({ "jdtls" })
