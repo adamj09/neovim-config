@@ -8,6 +8,13 @@ vim.lsp.enable({ "jdtls" })
 
 vim.lsp.enable({ "lua_ls" })
 
+vim.lsp.enable({ "cssls" })
+
+local capabilities = vim.lsp.protocol.make_client_capabilities()
+capabilities.textDocument.completion.completionItem.snippetSupport = true
+
+vim.lsp.config("cssls", { capabilities = capabilities })
+
 -- Remove default keymap
 vim.keymap.del("n", "grn")
 vim.keymap.del("n", "gra")
@@ -17,7 +24,7 @@ vim.keymap.del("n", "gO")
 
 -- Create new keymap
 vim.api.nvim_create_autocmd("LspAttach", {
-    callback = function (args)
+    callback = function ()
         local keymap = vim.keymap
         local lsp = vim.lsp
         local bufopts = { noremap = true, silent = true }
