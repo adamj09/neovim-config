@@ -1,14 +1,11 @@
 vim.lsp.enable({ "ty" })
-
 vim.lsp.enable({ "clangd" })
-
 vim.lsp.enable({ "rust-analyzer" })
-
 vim.lsp.enable({ "jdtls" })
-
 vim.lsp.enable({ "lua_ls" })
-
 vim.lsp.enable({ "cssls" })
+vim.lsp.enable({ "lemminx" })
+vim.lsp.enable({ "glsl_analyzer" })
 
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 capabilities.textDocument.completion.completionItem.snippetSupport = true
