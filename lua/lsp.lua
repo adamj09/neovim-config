@@ -36,3 +36,21 @@ vim.api.nvim_create_autocmd("LspAttach", {
         )
     end
 })
+
+vim.filetype.add({
+    extension = {
+        lua = function (path)
+            if path:match("%.nvim%.lua$") then return "lua" end
+            return vim.fs.root(path, function (n) return n:match("%.project%.json$") end) and "luau" or "lua"
+        end
+    }
+})
+
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+    pattern = "*.lua",
+    callback = function (args)
+        if vim.fs.root(args.buf, { ".luaurc", "default.project.json" }) then
+            vim.bo[args.buf].filetype = "luau"
+        end
+    end
+})

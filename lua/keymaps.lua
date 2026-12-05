@@ -29,6 +29,9 @@ vim.keymap.set({ "n", "v" }, "<leader>f", function ()
     require("conform").format({ async = true, lsp_format = "fallback" })
 end)
 
+-- CCC
+vim.keymap.set("n", "<leader>m", ":CccPick <CR>", opts)
+
 -- Visual Mode --
 
 vim.keymap.set('v', '<', '<gv', opts)
