@@ -6,10 +6,12 @@ vim.lsp.enable({ "lua_ls" })
 vim.lsp.enable({ "cssls" })
 vim.lsp.enable({ "lemminx" })
 vim.lsp.enable({ "glsl_analyzer" })
+vim.lsp.enable({ "neocmake" })
 
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 capabilities.textDocument.completion.completionItem.snippetSupport = true
 
+vim.lsp.config("neocmake", { capabilities = capabilities })
 vim.lsp.config("cssls", { capabilities = capabilities })
 
 -- Remove default keymap
